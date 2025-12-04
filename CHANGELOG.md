@@ -2,6 +2,14 @@
 
 All notable changes to the Solo Leveling System will be documented in this file.
 
+## [1.15.1] - 2025-12-04
+
+### Fixed
+- **Social Media Preview Image**: Regenerated OG image to accurately represent the actual app UI
+  - Previous AI-generated image looked nothing like the app
+  - New image shows: SYSTEM branding, Hunter profile, Status Window, Level, E-Rank, stat bars, currency displays
+  - Proper Solo Leveling dark theme with cyan/magenta accents
+
 ## [1.15.0] - 2025-12-04
 
 ### Added
