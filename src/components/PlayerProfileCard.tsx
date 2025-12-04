@@ -1,5 +1,5 @@
 import { Card } from "@/components/ui/card";
-import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { PlayerStats } from "@/lib/storage";
 import { Badge } from "@/components/ui/badge";
 
@@ -7,18 +7,21 @@ interface PlayerProfileCardProps {
   stats: PlayerStats;
 }
 
-const AVATAR_EMOJIS: Record<string, string> = {
-  warrior: "⚔️",
+const CLASS_EMOJIS: Record<string, string> = {
+  fighter: "⚔️",
+  tanker: "🛡️",
   mage: "🔮",
   assassin: "🗡️",
-  tank: "🛡️",
   ranger: "🏹",
+  healer: "💚",
   necromancer: "💀",
   default: "👤",
 };
 
 export const PlayerProfileCard = ({ stats }: PlayerProfileCardProps) => {
-  const avatarEmoji = AVATAR_EMOJIS[stats.avatar || "default"];
+  // Check if avatar is a custom image (base64 data URL) or a class ID
+  const isCustomImage = stats.avatar?.startsWith("data:");
+  const classEmoji = CLASS_EMOJIS[stats.avatar || "default"] || CLASS_EMOJIS.default;
 
   return (
     <Card className="p-6 bg-gradient-to-br from-background via-background to-primary/5 border-primary/30 shadow-[0_0_30px_hsl(var(--primary)/0.15)] relative overflow-hidden">
@@ -33,8 +36,9 @@ export const PlayerProfileCard = ({ stats }: PlayerProfileCardProps) => {
         <div className="relative">
           <div className="absolute inset-0 bg-gradient-to-br from-primary to-secondary rounded-full blur-xl opacity-30 animate-pulse" />
           <Avatar className="h-24 w-24 border-4 border-primary/50 relative shadow-[0_0_20px_hsl(var(--primary)/0.4)]">
+            {isCustomImage && <AvatarImage src={stats.avatar} alt={stats.name} className="object-cover" />}
             <AvatarFallback className="text-5xl bg-gradient-to-br from-background to-primary/20">
-              {avatarEmoji}
+              {classEmoji}
             </AvatarFallback>
           </Avatar>
           

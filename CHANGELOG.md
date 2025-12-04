@@ -2,6 +2,30 @@
 
 All notable changes to the Solo Leveling System will be documented in this file.
 
+## [1.15.0] - 2025-12-04
+
+### Added
+- **Custom Favicon**: Generated AI favicon with crossed katanas in purple-black shadow aura (Sung Jinwoo inspired)
+- **Web App Manifest**: Added manifest.json for Android home screen icon support
+- **Custom Social Media Preview**: Generated OG image showing Solo Leveling System UI for link previews
+
+### Changed
+- **FirstTimeSetup Text**: Updated "cannot be changed later" to "you can change it later in Customize Profile"
+- **PlayerProfileCard Avatar Display**: Now shows custom profile picture if set, otherwise shows class emoji
+  - Fixed emoji mapping to match class IDs (fighter, tanker, mage, assassin, ranger, healer, necromancer)
+  - Custom uploaded images (base64 data URLs) now properly display in the avatar circle
+
+### Fixed
+- **Profile Picture Not Showing**: Fixed bug where custom profile pictures from Customize weren't displaying in Awakening page
+- **Browser Tab Icon**: Replaced Lovable favicon with custom Solo Leveling favicon
+- **Android Home Screen Icon**: Added web manifest for proper PWA icon display
+
+### Technical
+- Updated index.html with new favicon, apple-touch-icon, manifest, and theme-color meta tags
+- Created public/manifest.json for PWA support
+- Generated public/favicon.png (512x512) and public/og-image.png (1200x630)
+- Updated PlayerProfileCard to use AvatarImage component for custom images
+
 ## [1.14.0] - 2025-12-04
 
 ### Changed

@@ -67,7 +67,7 @@ export const FirstTimeSetup = ({ open, onComplete }: FirstTimeSetupProps) => {
                 />
               </div>
               <p className="text-xs text-muted-foreground text-center">
-                This name will appear on your status window and cannot be changed later
+                This name will appear on your status window (you can change it later in Customize Profile)
               </p>
             </div>
           )}
